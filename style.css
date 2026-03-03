@@ -1,0 +1,249 @@
+/* ── Reset & Base ───────────────────────────────── */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --primary: #14095B;
+  --primary-light: #1e0f80;
+  --primary-dark: #0d0640;
+  --secondary: #ffffff;
+  --accent: #6c5ce7;
+  --surface: rgba(255, 255, 255, 0.06);
+  --surface-hover: rgba(255, 255, 255, 0.10);
+  --text-muted: rgba(255, 255, 255, 0.50);
+  --radius: 16px;
+  --radius-sm: 12px;
+  --shadow: 0 25px 60px rgba(10, 5, 50, 0.45);
+  --transition: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+html {
+  font-size: 16px;
+}
+
+body {
+  font-family: 'Sora', sans-serif;
+  background: var(--primary);
+  background-image:
+    radial-gradient(ellipse at 20% 50%, rgba(108, 92, 231, 0.15) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 20%, rgba(108, 92, 231, 0.10) 0%, transparent 50%);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── Calculator Container ──────────────────────── */
+.calculator {
+  width: 100%;
+  max-width: 360px;
+  padding: 24px;
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.08) 0%,
+    rgba(255, 255, 255, 0.02) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 28px;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: var(--shadow);
+  animation: fadeUp 0.6s ease-out;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ── Display ───────────────────────────────────── */
+.display {
+  padding: 20px 8px 28px;
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-height: 100px;
+  justify-content: flex-end;
+  overflow: hidden;
+}
+
+.display-expression {
+  font-size: 0.9rem;
+  font-weight: 400;
+  color: var(--text-muted);
+  letter-spacing: 0.5px;
+  min-height: 1.2em;
+  transition: color var(--transition);
+}
+
+.display-value {
+  font-size: 2.8rem;
+  font-weight: 600;
+  color: var(--secondary);
+  letter-spacing: -1px;
+  line-height: 1.1;
+  transition: font-size var(--transition);
+  word-break: break-all;
+}
+
+.display-value.shrink {
+  font-size: 2rem;
+}
+
+.display-value.shrink-more {
+  font-size: 1.5rem;
+}
+
+/* ── Button Grid ───────────────────────────────── */
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+/* ── Buttons ───────────────────────────────────── */
+.btn {
+  position: relative;
+  height: 64px;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-family: 'Sora', sans-serif;
+  font-size: 1.2rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background var(--transition),
+    transform var(--transition),
+    box-shadow var(--transition);
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+.btn:active {
+  transform: scale(0.93);
+}
+
+/* Number buttons */
+.btn-number {
+  background: var(--surface);
+  color: var(--secondary);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.btn-number:hover {
+  background: var(--surface-hover);
+}
+
+/* Zero button — spans 2 columns */
+.btn-zero {
+  grid-column: span 2;
+}
+
+/* Action buttons (AC, +/−, %) */
+.btn-action {
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--secondary);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  font-size: 1.05rem;
+}
+
+.btn-action:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+/* Operator buttons */
+.btn-operator {
+  background: var(--accent);
+  color: var(--secondary);
+  font-size: 1.35rem;
+  border: none;
+  box-shadow: 0 4px 15px rgba(108, 92, 231, 0.35);
+}
+
+.btn-operator:hover {
+  background: #7c6df0;
+  box-shadow: 0 6px 20px rgba(108, 92, 231, 0.50);
+}
+
+.btn-operator.active {
+  background: var(--secondary);
+  color: var(--accent);
+  box-shadow: 0 4px 20px rgba(255, 255, 255, 0.25);
+}
+
+/* Equals button */
+.btn-equals {
+  background: var(--secondary);
+  color: var(--primary);
+  font-size: 1.35rem;
+  font-weight: 700;
+  border: none;
+  box-shadow: 0 4px 15px rgba(255, 255, 255, 0.20);
+}
+
+.btn-equals:hover {
+  background: #f0f0f0;
+  box-shadow: 0 6px 20px rgba(255, 255, 255, 0.30);
+}
+
+/* ── Ripple Effect ─────────────────────────────── */
+.btn .ripple {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.25);
+  transform: scale(0);
+  animation: ripple 0.5s ease-out;
+  pointer-events: none;
+}
+
+.btn-equals .ripple {
+  background: rgba(20, 9, 91, 0.15);
+}
+
+@keyframes ripple {
+  to {
+    transform: scale(3);
+    opacity: 0;
+  }
+}
+
+/* ── Responsive ────────────────────────────────── */
+@media (max-width: 400px) {
+  .calculator {
+    max-width: 100%;
+    border-radius: 0;
+    min-height: 100vh;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+  }
+
+  .display {
+    flex: 1;
+    padding: 32px 8px 20px;
+  }
+
+  .buttons {
+    gap: 10px;
+  }
+
+  .btn {
+    height: 60px;
+  }
+}
